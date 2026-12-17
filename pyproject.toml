@@ -1,14 +1,13 @@
 [project]
 name = "autoqpf"
-version = "0.2.5"
-description = "Automated qpf creator and additional utils"
+dynamic = ["version"]
+description = "Automated qpf creator and chapter utilities for x264/x265 encodes"
 readme = "README.md"
 requires-python = ">=3.11"
-dependencies = ["pymediainfo"]
-
-
+dependencies = ["pymediainfo>=6.0"]
 authors = [{ name = "jessielw" }]
-license = { file = "LICENSE" }
+license = "MIT"
+license-files = ["LICENSE"]
 keywords = [
     "automatic",
     "srt",
@@ -23,37 +22,45 @@ keywords = [
     "framecodes",
 ]
 classifiers = [
-    "License :: OSI Approved :: MIT License",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3 :: Only",
-    "Programming Language :: Python :: 3.9",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
     "Topic :: Multimedia :: Video",
     "Topic :: Software Development :: Libraries :: Python Modules",
+    "Typing :: Typed",
 ]
-urls = { "Source" = "https://github.com/jessielw/AutoQPF", "Tracker" = "https://github.com/jessielw/AutoQPF/issues" }
+urls = { "Source" = "https://github.com/jessielw/AutoQPF", "Tracker" = "https://github.com/jessielw/AutoQPF/issues", "Changelog" = "https://github.com/jessielw/AutoQPF/blob/main/CHANGELOG.md" }
 
 [tool.ruff]
-line-length = 88
-include = ["main.py", "auto_qpf/**/*.py"]
+line-length = 120
+include = ["auto_qpf/**/*.py", "tests/**/*.py"]
 
 [tool.ruff.lint]
-select = ["I"]
+select = ["E", "F", "I", "UP", "B"]
 
 [tool.basedpyright]
 include = ["auto_qpf"]
 typeCheckingMode = "standard"
 
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
 [build-system]
-requires = ["setuptools>=61.0", "wheel"]
+requires = ["setuptools>=77.0"]
 build-backend = "setuptools.build_meta"
+
+[tool.setuptools.dynamic]
+version = { attr = "auto_qpf.__version__" }
 
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["auto_qpf*"]
 
+[tool.setuptools.package-data]
+auto_qpf = ["py.typed"]
+
 [dependency-groups]
-dev = ["ruff"]
+dev = ["ruff", "pytest", "basedpyright"]

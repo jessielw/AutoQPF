@@ -3,3 +3,7 @@
 example_upload_pypi.txt
 .pypirc
 *egg-info
+build/
+.venv/
+.pytest_cache/
+.ruff_cache/
